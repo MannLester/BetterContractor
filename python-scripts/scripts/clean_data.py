@@ -46,85 +46,63 @@ def clean_dataset():
     else:
         print("   No duplicates found")
     
-    # 2. Handle infinity values FIRST in all numeric columns
-    print("\n2. Handling infinity and NaN values in ALL columns...")
-    df = df.replace([np.inf, -np.inf, np.nan], None)
-    df = df.replace({pd.NaT: None, pd.NA: None})
+    # 2. Replace ONLY infinity values and NaN with None (for JSON compliance)
+    print("\n2. Replacing infinity and NaN values with None...")
+    df = df.replace([np.inf, -np.inf], None)
     
-    # 3. Validate and clean specific columns
-    print("\n3. Validating specific columns...")
+    # 3. Convert numpy NaN to None for JSON serialization
+    print("\n3. Converting NaN to None for JSON compliance...")
+    # Use a more careful approach - only convert actual NaN values
+    for col in df.columns:
+        if df[col].dtype in ['float64', 'float32', 'int64', 'int32']:
+            # Replace NaN with None, but keep all valid numbers
+            mask = pd.isna(df[col])
+            if mask.any():
+                df.loc[mask, col] = None
     
-    # Boolean columns
+    # 4. Handle boolean column
+    print("\n4. Handling boolean column...")
     if 'isLive' in df.columns:
         df['isLive'] = df['isLive'].fillna(False)
-        print(f"   Cleaned 'isLive' column")
+        print(f"   Set 'isLive' NaN values to False")
     
-    # Ensure progress is between 0 and 100 (or None)
-    if 'progress' in df.columns:
-        invalid_progress = ((df['progress'] < 0) | (df['progress'] > 100)) & df['progress'].notna()
-        if invalid_progress.any():
-            print(f"   Found {invalid_progress.sum()} invalid progress values, setting to None")
-            df.loc[invalid_progress, 'progress'] = None
+    # 5. Convert to native Python types for JSON (but preserve values!)
+    print("\n5. Converting to native Python types...")
+    records = []
+    for idx, row in df.iterrows():
+        record = {}
+        for col in df.columns:
+            val = row[col]
+            # Only convert type, DON'T change the value
+            if pd.isna(val) or val is None:
+                record[col] = None
+            elif isinstance(val, (np.integer, np.int64, np.int32)):
+                record[col] = int(val)
+            elif isinstance(val, (np.floating, np.float64, np.float32)):
+                if np.isfinite(val):
+                    record[col] = float(val)
+                else:
+                    record[col] = None
+            elif isinstance(val, (bool, np.bool_)):
+                record[col] = bool(val)
+            else:
+                record[col] = str(val) if val != '' else None
+        records.append(record)
+        
+        if (idx + 1) % 10000 == 0:
+            print(f"   Processed {idx + 1} rows...")
     
-    # Validate latitude and longitude ranges
-    if 'latitude' in df.columns:
-        invalid_lat = ((df['latitude'] < -90) | (df['latitude'] > 90)) & df['latitude'].notna()
-        if invalid_lat.any():
-            print(f"   Found {invalid_lat.sum()} invalid latitude values, setting to None")
-            df.loc[invalid_lat, 'latitude'] = None
+    # Convert back to DataFrame
+    df = pd.DataFrame(records)
     
-    if 'longitude' in df.columns:
-        invalid_lon = ((df['longitude'] < -180) | (df['longitude'] > 180)) & df['longitude'].notna()
-        if invalid_lon.any():
-            print(f"   Found {invalid_lon.sum()} invalid longitude values, setting to None")
-            df.loc[invalid_lon, 'longitude'] = None
-    
-    # 3. Clean string columns - strip whitespace, replace empty strings with None
-    print("\n4. Cleaning string columns...")
-    string_cols = df.select_dtypes(include=['object']).columns
-    for col in string_cols:
-        if col in df.columns:
-            df[col] = df[col].apply(lambda x: x.strip() if isinstance(x, str) and x.strip() else None)
-    
-    # 4. Convert all numpy types to native Python types for JSON serialization
-    print("\n5. Converting numpy types to native Python types for JSON compliance...")
-    for col in df.columns:
-        # Integer types
-        if df[col].dtype.kind in 'iu':  # integer, unsigned integer
-            df[col] = df[col].apply(lambda x: int(x) if pd.notna(x) and x is not None else None)
-            print(f"   Converted '{col}' to native int")
-        # Float types
-        elif df[col].dtype.kind == 'f':  # float
-            df[col] = df[col].apply(lambda x: float(x) if pd.notna(x) and x is not None and not np.isinf(x) else None)
-            print(f"   Converted '{col}' to native float")
-        # Boolean types
-        elif df[col].dtype == 'bool':
-            df[col] = df[col].apply(lambda x: bool(x) if pd.notna(x) and x is not None else None)
-            print(f"   Converted '{col}' to native bool")
-        # Object/string types
-        elif df[col].dtype == 'object':
-            df[col] = df[col].apply(lambda x: str(x) if x is not None and pd.notna(x) else None)
-    
-    # 5. Final safety check - replace any remaining NaN/inf
-    print("\n6. Final safety check...")
-    df = df.replace([np.inf, -np.inf, np.nan], None)
-    df = df.where(pd.notna(df), None)
-    
-    # 6. Test JSON serialization on sample rows
-    print("\n7. Testing JSON serialization on sample rows...")
+    # 6. Test JSON serialization
+    print("\n6. Testing JSON serialization on sample rows...")
     try:
         sample_records = df.head(100).to_dict('records')
-        json.dumps(sample_records)  # This will fail if there are any non-JSON compliant values
+        json.dumps(sample_records)
         print("   ✓ Sample rows are JSON compliant")
     except (ValueError, TypeError) as e:
-        print(f"   ✗ Sample rows failed JSON test: {e}")
-        print("   Attempting to identify problematic values...")
-        for i, record in enumerate(sample_records[:10]):
-            try:
-                json.dumps(record)
-            except Exception as err:
-                print(f"   Record {i} failed: {err}")
-                print(f"   Problematic record: {record}")
+        print(f"   ✗ Sample failed: {e}")
     
     # Save cleaned data
     print(f"\nSaving cleaned data to: {output_file}")
@@ -134,11 +112,11 @@ def clean_dataset():
     print("CLEANING COMPLETED!")
     print("="*60)
     print(f"Cleaned - Rows: {len(df)}, Columns: {len(df.columns)}")
-    print(f"\nCleaned file saved to: {output_file}")
     
-    # Show sample of cleaned data
-    print("\nSample of cleaned data:")
-    print(df.head())
+    # Show sample with budget/progress/lat/lon
+    print("\nSample of cleaned data (checking budget, progress, lat, lon):")
+    sample_cols = ['contractId', 'budget', 'amountPaid', 'progress', 'latitude', 'longitude']
+    print(df[sample_cols].head(10))
     
     return df
 
