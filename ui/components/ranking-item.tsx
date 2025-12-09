@@ -4,30 +4,25 @@ import { motion } from "framer-motion";
 
 interface RankingItemProps {
   rank: number;
-  contractId: string;
   contractor: string;
-  description: string;
-  category: string;
-  status: string;
-  budget: number;
-  amountPaid: number;
-  progress: number;
-  location_province: string;
-  location_region: string;
+  bbs: number;
+  execution_index: number;
+  financial_integrity: number;
+  transparency: number;
+  stats: {
+    projects_tracked: number;
+    total_portfolio_value: number;
+  };
 }
 
 export default function RankingItem({
   rank,
-  contractId,
   contractor,
-  description,
-  category,
-  status,
-  budget,
-  amountPaid,
-  progress,
-  location_province,
-  location_region,
+  bbs,
+  execution_index,
+  financial_integrity,
+  transparency,
+  stats,
 }: RankingItemProps) {
   // Format currency
   const formatCurrency = (amount: number) => {
@@ -38,19 +33,15 @@ export default function RankingItem({
     }).format(amount);
   };
 
-  // Status badge color
-  const getStatusColor = (status: string) => {
-    switch (status.toLowerCase()) {
-      case "completed":
-        return "bg-green-100 text-green-800";
-      case "on-going":
-        return "bg-blue-100 text-blue-800";
-      case "ongoing":
-        return "bg-blue-100 text-blue-800";
-      default:
-        return "bg-gray-100 text-gray-800";
-    }
+  // Get tier badge based on BBS score
+  const getTierBadge = (score: number) => {
+    if (score >= 90) return { label: "Platinum", color: "bg-purple-100 text-purple-800" };
+    if (score >= 80) return { label: "Gold", color: "bg-yellow-100 text-yellow-800" };
+    if (score >= 70) return { label: "Silver", color: "bg-gray-100 text-gray-800" };
+    return { label: "Red Flag", color: "bg-red-100 text-red-800" };
   };
+
+  const tier = getTierBadge(bbs);
 
   return (
     <motion.div
@@ -81,24 +72,22 @@ export default function RankingItem({
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
             <div className="mb-1 flex items-center gap-2">
-              <span className="text-xs font-medium text-gray-500">
-                {contractId}
-              </span>
               <span
-                className={`rounded-full px-2 py-0.5 text-xs font-medium ${getStatusColor(
-                  status
-                )}`}
+                className={`rounded-full px-2 py-0.5 text-xs font-medium ${tier.color}`}
               >
-                {status}
+                {tier.label}
+              </span>
+              <span className="text-xs font-semibold text-blue-600">
+                BBS: {bbs.toFixed(1)}
               </span>
             </div>
-            <h3 className="text-lg font-semibold text-gray-900 line-clamp-2">
-              {description}
+            <h3 className="text-lg font-semibold text-gray-900">
+              {contractor}
             </h3>
           </div>
         </div>
 
-        {/* Contractor and Category */}
+        {/* Stats Row */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
           <div className="flex items-center gap-1.5">
             <svg
@@ -111,10 +100,12 @@ export default function RankingItem({
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2}
-                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
               />
             </svg>
-            <span className="font-medium text-gray-900">{contractor}</span>
+            <span className="text-gray-600">
+              {stats.projects_tracked} Project{stats.projects_tracked !== 1 && 's'}
+            </span>
           </div>
           <div className="flex items-center gap-1.5">
             <svg
@@ -127,68 +118,34 @@ export default function RankingItem({
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2}
-                d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
+                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <span className="text-gray-600">{category}</span>
+            <span className="font-medium text-gray-900">
+              {formatCurrency(stats.total_portfolio_value)}
+            </span>
           </div>
         </div>
 
-        {/* Location */}
-        <div className="flex items-center gap-1.5 text-sm text-gray-600">
-          <svg
-            className="h-4 w-4 text-gray-400"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-            />
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-            />
-          </svg>
-          <span>
-            {location_province}, {location_region}
-          </span>
-        </div>
-
-        {/* Budget and Progress */}
-        <div className="grid grid-cols-2 gap-4 pt-2">
-          <div>
-            <div className="text-xs text-gray-500">Budget</div>
-            <div className="text-lg font-semibold text-gray-900">
-              {formatCurrency(budget)}
+        {/* Score Breakdown */}
+        <div className="grid grid-cols-3 gap-3 pt-2">
+          <div className="rounded-lg bg-blue-50 p-3">
+            <div className="text-xs font-medium text-blue-600">Execution</div>
+            <div className="text-xl font-bold text-blue-700">
+              {execution_index.toFixed(1)}
             </div>
           </div>
-          <div>
-            <div className="text-xs text-gray-500">Amount Paid</div>
-            <div className="text-lg font-semibold text-gray-900">
-              {formatCurrency(amountPaid)}
+          <div className="rounded-lg bg-green-50 p-3">
+            <div className="text-xs font-medium text-green-600">Reliability</div>
+            <div className="text-xl font-bold text-green-700">
+              {financial_integrity.toFixed(1)}
             </div>
           </div>
-        </div>
-
-        {/* Progress Bar */}
-        <div>
-          <div className="mb-1 flex items-center justify-between text-xs">
-            <span className="text-gray-500">Progress</span>
-            <span className="font-medium text-gray-900">{progress}%</span>
-          </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
-            <motion.div
-              className="h-full rounded-full bg-blue-600"
-              initial={{ width: 0 }}
-              animate={{ width: `${progress}%` }}
-              transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
-            />
+          <div className="rounded-lg bg-purple-50 p-3">
+            <div className="text-xs font-medium text-purple-600">Transparency</div>
+            <div className="text-xl font-bold text-purple-700">
+              {transparency.toFixed(1)}
+            </div>
           </div>
         </div>
       </div>
