@@ -27,28 +27,28 @@ export default function Header() {
         {/* Navigation Section */}
         <nav className="flex items-center gap-8">
           <Link 
-            href="/datasets" 
+            href="/recommendation" 
             className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
           >
             AI Recommendation
           </Link>
           <Link 
-            href="/categories" 
+            href="/contractors" 
             className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
           >
             Contractors
           </Link>
           <Link 
-            href="/about" 
+            href="/projects" 
             className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
           >
             Projects
           </Link>
           <Link 
-            href="/contribute" 
+            href="/dataset" 
             className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
           >
-            Contribute
+            Dataset
           </Link>
           <div className="relative group">
             <button className="flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors">
