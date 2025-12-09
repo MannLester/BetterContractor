@@ -30,19 +30,19 @@ export default function Header() {
             href="/datasets" 
             className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
           >
-            Datasets
+            AI Recommendation
           </Link>
           <Link 
             href="/categories" 
             className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
           >
-            Categories
+            Contractors
           </Link>
           <Link 
             href="/about" 
             className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
           >
-            About
+            Projects
           </Link>
           <Link 
             href="/contribute" 
