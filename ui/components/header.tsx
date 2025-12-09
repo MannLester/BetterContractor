@@ -50,20 +50,12 @@ export default function Header() {
           >
             Dataset
           </Link>
-          <div className="relative group">
-            <button className="flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors">
-              Our Projects
-              <svg 
-                className="h-4 w-4 transition-transform group-hover:rotate-180" 
-                fill="none" 
-                stroke="currentColor" 
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-            {/* Dropdown menu can be added here if needed */}
-          </div>
+          <Link 
+            href="/metric" 
+            className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
+          >
+            Metric
+          </Link>
         </nav>
       </div>
     </header>

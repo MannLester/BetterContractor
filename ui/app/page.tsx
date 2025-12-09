@@ -88,10 +88,10 @@ export default function Home() {
         {/* Hero Section */}
         <div className="mb-8">
           <h1 className="mb-2 text-4xl font-bold text-gray-900">
-            DPWH Contractor Rankings
+            Philippines&apos; Contractor Rankings
           </h1>
           <p className="text-lg text-gray-600">
-            Explore and compare infrastructure projects across the Philippines
+            Explore and see the rankings of contractors based on a curated metric
           </p>
         </div>
 
