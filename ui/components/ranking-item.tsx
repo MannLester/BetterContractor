@@ -33,16 +33,6 @@ export default function RankingItem({
     }).format(amount);
   };
 
-  // Get tier badge based on BBS score
-  const getTierBadge = (score: number) => {
-    if (score >= 90) return { label: "Platinum", color: "bg-purple-100 text-purple-800" };
-    if (score >= 80) return { label: "Gold", color: "bg-yellow-100 text-yellow-800" };
-    if (score >= 70) return { label: "Silver", color: "bg-gray-100 text-gray-800" };
-    return { label: "Red Flag", color: "bg-red-100 text-red-800" };
-  };
-
-  const tier = getTierBadge(bbs);
-
   return (
     <motion.div
       className="group relative flex gap-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md"
@@ -71,16 +61,6 @@ export default function RankingItem({
         {/* Header */}
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
-            <div className="mb-1 flex items-center gap-2">
-              <span
-                className={`rounded-full px-2 py-0.5 text-xs font-medium ${tier.color}`}
-              >
-                {tier.label}
-              </span>
-              <span className="text-xs font-semibold text-blue-600">
-                BBS: {bbs.toFixed(1)}
-              </span>
-            </div>
             <h3 className="text-lg font-semibold text-gray-900">
               {contractor}
             </h3>
@@ -128,21 +108,27 @@ export default function RankingItem({
         </div>
 
         {/* Score Breakdown */}
-        <div className="grid grid-cols-3 gap-3 pt-2">
-          <div className="rounded-lg bg-blue-50 p-3">
-            <div className="text-xs font-medium text-blue-600">Execution</div>
+        <div className="grid grid-cols-4 gap-3 pt-2">
+          <div className="rounded-lg bg-gradient-to-br from-blue-50 to-blue-100 p-3">
+            <div className="text-xs font-medium text-blue-600">Overall Score</div>
             <div className="text-xl font-bold text-blue-700">
+              {bbs.toFixed(1)}
+            </div>
+          </div>
+          <div className="rounded-lg bg-indigo-50 p-3">
+            <div className="text-xs font-medium text-indigo-600">Execution Index</div>
+            <div className="text-xl font-bold text-indigo-700">
               {execution_index.toFixed(1)}
             </div>
           </div>
           <div className="rounded-lg bg-green-50 p-3">
-            <div className="text-xs font-medium text-green-600">Reliability</div>
+            <div className="text-xs font-medium text-green-600">Financial Reliability</div>
             <div className="text-xl font-bold text-green-700">
               {financial_integrity.toFixed(1)}
             </div>
           </div>
           <div className="rounded-lg bg-purple-50 p-3">
-            <div className="text-xs font-medium text-purple-600">Transparency</div>
+            <div className="text-xs font-medium text-purple-600">Transparency & Activity</div>
             <div className="text-xl font-bold text-purple-700">
               {transparency.toFixed(1)}
             </div>

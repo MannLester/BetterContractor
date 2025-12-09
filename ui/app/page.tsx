@@ -50,16 +50,20 @@ export default function Home() {
             orderColumn = 'ranking';
             ascending = true;
             break;
-          case 'ranking-desc':
-            orderColumn = 'ranking';
+          case 'projects-desc':
+            orderColumn = 'stats->projects_tracked';
             ascending = false;
             break;
-          case 'bbs-desc':
-            orderColumn = 'bbs';
+          case 'projects-asc':
+            orderColumn = 'stats->projects_tracked';
+            ascending = true;
+            break;
+          case 'budget-desc':
+            orderColumn = 'stats->total_portfolio_value';
             ascending = false;
             break;
-          case 'bbs-asc':
-            orderColumn = 'bbs';
+          case 'budget-asc':
+            orderColumn = 'stats->total_portfolio_value';
             ascending = true;
             break;
         }
@@ -151,9 +155,10 @@ export default function Home() {
                 className="w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="ranking-asc">Ranking (Best First)</option>
-                <option value="ranking-desc">Ranking (Worst First)</option>
-                <option value="bbs-desc">BBS Score (High to Low)</option>
-                <option value="bbs-asc">BBS Score (Low to High)</option>
+                <option value="projects-desc">Number of Projects (High to Low)</option>
+                <option value="projects-asc">Number of Projects (Low to High)</option>
+                <option value="budget-desc">Total Budget (High to Low)</option>
+                <option value="budget-asc">Total Budget (Low to High)</option>
               </select>
             </div>
             
