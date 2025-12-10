@@ -82,13 +82,6 @@ export default function ProjectsPage() {
     async function fetchProjects() {
       setLoading(true);
       try {
-        // Get total count
-        const { count } = await supabase
-          .from("dpwh_projects")
-          .select("*", { count: "exact", head: true });
-
-        setTotalCount(count || 0);
-
         // Determine sort column and order
         let orderColumn = "contractId";
         let ascending = true;
@@ -119,6 +112,31 @@ export default function ProjectsPage() {
             ascending = true;
             break;
         }
+
+        // Build query for counting
+        let countQuery = supabase
+          .from("dpwh_projects")
+          .select("*", { count: "exact", head: true });
+
+        // Apply same filters to count query
+        if (searchQuery) {
+          countQuery = countQuery.or(
+            `contractor.ilike.%${searchQuery}%,description.ilike.%${searchQuery}%`
+          );
+        }
+        if (categoryFilter) {
+          countQuery = countQuery.eq("category", categoryFilter);
+        }
+        if (statusFilter) {
+          countQuery = countQuery.eq("status", statusFilter);
+        }
+        if (regionFilter) {
+          countQuery = countQuery.eq("location_region", regionFilter);
+        }
+
+        // Get filtered count
+        const { count } = await countQuery;
+        setTotalCount(count || 0);
 
         // Build query
         let query = supabase
@@ -231,78 +249,81 @@ export default function ProjectsPage() {
         </div>
 
         {/* Filters and Sort */}
-        <div className="mb-6 flex flex-wrap items-center gap-3">
-          {/* Category Filter */}
-          <div className="flex items-center gap-2">
-            <label htmlFor="category" className="text-sm font-medium text-gray-700">
-              Category:
-            </label>
-            <select
-              id="category"
-              value={categoryFilter}
-              onChange={(e) => {
-                setCategoryFilter(e.target.value);
-                setCurrentPage(1);
-              }}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
-            >
-              <option value="">All Categories</option>
-              {categories.map((category) => (
-                <option key={category} value={category}>
-                  {category}
-                </option>
-              ))}
-            </select>
+        <div className="mb-6 space-y-3">
+          {/* Filters Row */}
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Category Filter */}
+            <div className="flex items-center gap-2">
+              <label htmlFor="category" className="text-sm font-medium text-gray-700">
+                Category:
+              </label>
+              <select
+                id="category"
+                value={categoryFilter}
+                onChange={(e) => {
+                  setCategoryFilter(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              >
+                <option value="">All Categories</option>
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Status Filter */}
+            <div className="flex items-center gap-2">
+              <label htmlFor="status" className="text-sm font-medium text-gray-700">
+                Status:
+              </label>
+              <select
+                id="status"
+                value={statusFilter}
+                onChange={(e) => {
+                  setStatusFilter(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              >
+                <option value="">All Statuses</option>
+                {statuses.map((status) => (
+                  <option key={status} value={status}>
+                    {status}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Region Filter */}
+            <div className="flex items-center gap-2">
+              <label htmlFor="region" className="text-sm font-medium text-gray-700">
+                Region:
+              </label>
+              <select
+                id="region"
+                value={regionFilter}
+                onChange={(e) => {
+                  setRegionFilter(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              >
+                <option value="">All Regions</option>
+                {regions.map((region) => (
+                  <option key={region} value={region}>
+                    {region}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
-          {/* Status Filter */}
+          {/* Sort Row */}
           <div className="flex items-center gap-2">
-            <label htmlFor="status" className="text-sm font-medium text-gray-700">
-              Status:
-            </label>
-            <select
-              id="status"
-              value={statusFilter}
-              onChange={(e) => {
-                setStatusFilter(e.target.value);
-                setCurrentPage(1);
-              }}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
-            >
-              <option value="">All Statuses</option>
-              {statuses.map((status) => (
-                <option key={status} value={status}>
-                  {status}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Region Filter */}
-          <div className="flex items-center gap-2">
-            <label htmlFor="region" className="text-sm font-medium text-gray-700">
-              Region:
-            </label>
-            <select
-              id="region"
-              value={regionFilter}
-              onChange={(e) => {
-                setRegionFilter(e.target.value);
-                setCurrentPage(1);
-              }}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
-            >
-              <option value="">All Regions</option>
-              {regions.map((region) => (
-                <option key={region} value={region}>
-                  {region}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Sort Dropdown */}
-          <div className="ml-auto flex items-center gap-2">
             <label htmlFor="sort" className="text-sm font-medium text-gray-700">
               Sort by:
             </label>
@@ -397,7 +418,7 @@ export default function ProjectsPage() {
         </div>
 
         {/* Pagination */}
-        {!loading && projects.length > 0 && (
+        {!loading && totalPages > 1 && (
           <div className="mt-8 flex items-center justify-center gap-2">
             <button
               onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
