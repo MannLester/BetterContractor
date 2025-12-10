@@ -6,7 +6,7 @@ import Link from "next/link";
 export default function MetricPage() {
   return (
     <div className="min-h-screen bg-gray-50">
-      <main className="container mx-auto px-6 py-8">
+      <main className="container mx-auto px-4 py-6 sm:px-6 sm:py-8">
         {/* Header */}
         <div className="mb-8">
           <Link
@@ -28,7 +28,7 @@ export default function MetricPage() {
             </svg>
             Back to Rankings
           </Link>
-          <h1 className="mb-2 text-4xl font-bold text-gray-900">
+          <h1 className="mb-2 text-2xl font-bold text-gray-900 sm:text-4xl">
             Understanding the Metrics
           </h1>
           <p className="text-lg text-gray-600">
@@ -41,7 +41,7 @@ export default function MetricPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-8 rounded-lg bg-gradient-to-br from-blue-50 to-blue-100 p-8 shadow-sm"
+          className="mb-8 rounded-lg bg-gradient-to-br from-blue-50 to-blue-100 p-4 shadow-sm sm:p-8"
         >
           <div className="mb-4 flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white">
@@ -59,7 +59,7 @@ export default function MetricPage() {
                 />
               </svg>
             </div>
-            <h2 className="text-3xl font-bold text-gray-900">
+            <h2 className="text-xl font-bold text-gray-900 sm:text-3xl">
               Better Builder Score (BBS)
             </h2>
           </div>
@@ -75,12 +75,12 @@ export default function MetricPage() {
               transparency.
             </p>
 
-            <div className="rounded-lg bg-white p-6">
-              <h3 className="mb-3 text-xl font-semibold text-gray-900">
+            <div className="rounded-lg bg-white p-4 sm:p-6">
+              <h3 className="mb-3 text-lg font-semibold text-gray-900 sm:text-xl">
                 Weighted Formula
               </h3>
-              <div className="rounded-lg bg-gray-50 p-4 font-mono text-sm">
-                <p className="text-gray-800">
+              <div className="overflow-x-auto rounded-lg bg-gray-50 p-3 font-mono text-xs sm:p-4 sm:text-sm">
+                <p className="whitespace-nowrap text-gray-800">
                   BBS = (0.50 × Execution Index) + (0.30 × Financial
                   Reliability) + (0.20 × Transparency & Activity)
                 </p>
@@ -120,7 +120,7 @@ export default function MetricPage() {
                   </svg>
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900">
+                  <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
                     Execution Index
                   </h2>
                   <span className="text-sm font-medium text-indigo-600">
@@ -147,16 +147,16 @@ export default function MetricPage() {
                 </p>
               </div>
 
-              <div className="rounded-lg bg-indigo-50 p-6">
-                <h3 className="mb-3 text-lg font-semibold text-gray-900">
+              <div className="rounded-lg bg-indigo-50 p-4 sm:p-6">
+                <h3 className="mb-3 text-base font-semibold text-gray-900 sm:text-lg">
                   Calculation Formula
                 </h3>
                 <div className="space-y-3">
-                  <div className="rounded-lg bg-white p-4">
-                    <p className="mb-2 text-sm font-medium text-gray-700">
+                  <div className="overflow-x-auto rounded-lg bg-white p-3 sm:p-4">
+                    <p className="mb-2 text-xs font-medium text-gray-700 sm:text-sm">
                       1. Calculate Time Elapsed Ratio
                     </p>
-                    <code className="text-sm text-gray-800">
+                    <code className="block whitespace-nowrap text-xs text-gray-800 sm:text-sm">
                       time_ratio = (current_date - start_date) / (completion_date - start_date)
                     </code>
                     <p className="mt-2 text-xs text-gray-600">
@@ -164,20 +164,20 @@ export default function MetricPage() {
                     </p>
                   </div>
 
-                  <div className="rounded-lg bg-white p-4">
-                    <p className="mb-2 text-sm font-medium text-gray-700">
+                  <div className="overflow-x-auto rounded-lg bg-white p-3 sm:p-4">
+                    <p className="mb-2 text-xs font-medium text-gray-700 sm:text-sm">
                       2. Calculate Schedule Performance Ratio (SPR)
                     </p>
-                    <code className="text-sm text-gray-800">
+                    <code className="block whitespace-nowrap text-xs text-gray-800 sm:text-sm">
                       SPR = (progress / 100) / time_ratio
                     </code>
                   </div>
 
-                  <div className="rounded-lg bg-white p-4">
-                    <p className="mb-2 text-sm font-medium text-gray-700">
+                  <div className="rounded-lg bg-white p-3 sm:p-4">
+                    <p className="mb-2 text-xs font-medium text-gray-700 sm:text-sm">
                       3. Determine Execution Score
                     </p>
-                    <ul className="space-y-1 text-sm text-gray-800">
+                    <ul className="space-y-1 text-xs text-gray-800 sm:text-sm">
                       <li>• If project is Terminated/Rescinded: <strong>Score = 0</strong></li>
                       <li>• If SPR ≥ 1.0: <strong>Score = 100</strong> (on or ahead of schedule)</li>
                       <li>• Otherwise: <strong>Score = SPR × 100</strong></li>
@@ -217,7 +217,7 @@ export default function MetricPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="rounded-lg bg-white p-8 shadow-sm"
+            className="rounded-lg bg-white p-4 shadow-sm sm:p-8"
           >
             <div className="mb-6 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -237,7 +237,7 @@ export default function MetricPage() {
                   </svg>
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900">
+                  <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
                     Financial Reliability
                   </h2>
                   <span className="text-sm font-medium text-green-600">
@@ -265,29 +265,29 @@ export default function MetricPage() {
                 </p>
               </div>
 
-              <div className="rounded-lg bg-green-50 p-6">
-                <h3 className="mb-3 text-lg font-semibold text-gray-900">
+              <div className="rounded-lg bg-green-50 p-4 sm:p-6">
+                <h3 className="mb-3 text-base font-semibold text-gray-900 sm:text-lg">
                   Calculation Formula
                 </h3>
                 <div className="space-y-3">
-                  <div className="rounded-lg bg-white p-4">
-                    <p className="mb-2 text-sm font-medium text-gray-700">
+                  <div className="rounded-lg bg-white p-3 sm:p-4">
+                    <p className="mb-2 text-xs font-medium text-gray-700 sm:text-sm">
                       1. Aggregate Contractor-Level Data
                     </p>
-                    <ul className="space-y-1 text-sm text-gray-800">
+                    <ul className="space-y-1 text-xs text-gray-800 sm:text-sm">
                       <li>• Sum <code>total_budget</code> across all contractor projects</li>
                       <li>• Sum <code>risk_budget</code> for delayed or terminated projects</li>
                     </ul>
                   </div>
 
-                  <div className="rounded-lg bg-white p-4">
-                    <p className="mb-2 text-sm font-medium text-gray-700">
+                  <div className="rounded-lg bg-white p-3 sm:p-4">
+                    <p className="mb-2 text-xs font-medium text-gray-700 sm:text-sm">
                       2. Identify &quot;At Risk&quot; Projects
                     </p>
-                    <p className="text-sm text-gray-800">
+                    <p className="text-xs text-gray-800 sm:text-sm">
                       A project is considered at risk if:
                     </p>
-                    <ul className="mt-2 space-y-1 text-sm text-gray-800">
+                    <ul className="mt-2 space-y-1 text-xs text-gray-800 sm:text-sm">
                       <li>• Status = <strong>Terminated</strong>, OR</li>
                       <li>• Progress is <strong>&gt;10% behind</strong> expected progress</li>
                     </ul>
@@ -296,11 +296,11 @@ export default function MetricPage() {
                     </p>
                   </div>
 
-                  <div className="rounded-lg bg-white p-4">
-                    <p className="mb-2 text-sm font-medium text-gray-700">
+                  <div className="overflow-x-auto rounded-lg bg-white p-3 sm:p-4">
+                    <p className="mb-2 text-xs font-medium text-gray-700 sm:text-sm">
                       3. Calculate Financial Reliability Score
                     </p>
-                    <code className="text-sm text-gray-800">
+                    <code className="block whitespace-nowrap text-xs text-gray-800 sm:text-sm">
                       reliability_score = (1 - risk_budget / total_budget) × 100
                     </code>
                     <p className="mt-2 text-xs text-gray-600">
@@ -341,7 +341,7 @@ export default function MetricPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="rounded-lg bg-white p-8 shadow-sm"
+            className="rounded-lg bg-white p-4 shadow-sm sm:p-8"
           >
             <div className="mb-6 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -361,7 +361,7 @@ export default function MetricPage() {
                   </svg>
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900">
+                  <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
                     Transparency & Activity
                   </h2>
                   <span className="text-sm font-medium text-purple-600">
@@ -389,19 +389,19 @@ export default function MetricPage() {
                 </p>
               </div>
 
-              <div className="rounded-lg bg-purple-50 p-6">
-                <h3 className="mb-3 text-lg font-semibold text-gray-900">
+              <div className="rounded-lg bg-purple-50 p-4 sm:p-6">
+                <h3 className="mb-3 text-base font-semibold text-gray-900 sm:text-lg">
                   Calculation Formula
                 </h3>
                 <div className="space-y-3">
-                  <div className="rounded-lg bg-white p-4">
-                    <p className="mb-2 text-sm font-medium text-gray-700">
+                  <div className="rounded-lg bg-white p-3 sm:p-4">
+                    <p className="mb-2 text-xs font-medium text-gray-700 sm:text-sm">
                       1. Data Completeness (60 points)
                     </p>
-                    <p className="mb-2 text-sm text-gray-800">
+                    <p className="mb-2 text-xs text-gray-800 sm:text-sm">
                       Assess 8 critical fields:
                     </p>
-                    <div className="grid grid-cols-2 gap-2 text-xs text-gray-700">
+                    <div className="grid grid-cols-2 gap-2 text-[10px] text-gray-700 sm:text-xs">
                       <code>• description</code>
                       <code>• category</code>
                       <code>• budget</code>
@@ -411,23 +411,23 @@ export default function MetricPage() {
                       <code>• location_province</code>
                       <code>• programName</code>
                     </div>
-                    <p className="mt-2 text-sm text-gray-800">
-                      <code>completeness_score = (filled_count / 8) × 60</code>
-                    </p>
+                    <div className="mt-2 overflow-x-auto">
+                      <code className="block whitespace-nowrap text-xs text-gray-800 sm:text-sm">completeness_score = (filled_count / 8) × 60</code>
+                    </div>
                   </div>
 
-                  <div className="rounded-lg bg-white p-4">
-                    <p className="mb-2 text-sm font-medium text-gray-700">
+                  <div className="overflow-x-auto rounded-lg bg-white p-3 sm:p-4">
+                    <p className="mb-2 text-xs font-medium text-gray-700 sm:text-sm">
                       2. Activity Metric (40 points)
                     </p>
-                    <div className="space-y-2 text-sm text-gray-800">
-                      <p>
+                    <div className="space-y-2 text-xs text-gray-800 sm:text-sm">
+                      <p className="whitespace-nowrap">
                         <code>duration_months = project_duration_in_days / 30</code>
                       </p>
-                      <p>
+                      <p className="whitespace-nowrap">
                         <code>report_ratio = reportCount / duration_months</code>
                       </p>
-                      <p>
+                      <p className="whitespace-nowrap">
                         <code>activity_score = min(report_ratio, 1.0) × 40</code>
                       </p>
                     </div>
@@ -436,11 +436,11 @@ export default function MetricPage() {
                     </p>
                   </div>
 
-                  <div className="rounded-lg bg-white p-4">
-                    <p className="mb-2 text-sm font-medium text-gray-700">
+                  <div className="overflow-x-auto rounded-lg bg-white p-3 sm:p-4">
+                    <p className="mb-2 text-xs font-medium text-gray-700 sm:text-sm">
                       3. Final Transparency Score
                     </p>
-                    <code className="text-sm text-gray-800">
+                    <code className="block whitespace-nowrap text-xs text-gray-800 sm:text-sm">
                       transparency_score = completeness_score + activity_score
                     </code>
                   </div>
