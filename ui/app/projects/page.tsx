@@ -28,8 +28,54 @@ export default function ProjectsPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalCount, setTotalCount] = useState(0);
+  
+  // Filter states
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [regionFilter, setRegionFilter] = useState("");
+  
+  // Available filter options
+  const [categories, setCategories] = useState<string[]>([]);
+  const [statuses, setStatuses] = useState<string[]>([]);
+  const [regions, setRegions] = useState<string[]>([]);
 
   const itemsPerPage = 10;
+
+  // Fetch filter options from filter_options table
+  useEffect(() => {
+    async function fetchFilterOptions() {
+      try {
+        // Fetch all filter options in one query
+        const { data: filterData } = await supabase
+          .from("filter_options")
+          .select("value, filter_group")
+          .order("value");
+
+        if (filterData) {
+          // Group by filter_group
+          const categoriesArr = filterData
+            .filter((item) => item.filter_group === "category")
+            .map((item) => item.value);
+          
+          const statusesArr = filterData
+            .filter((item) => item.filter_group === "status")
+            .map((item) => item.value);
+          
+          const regionsArr = filterData
+            .filter((item) => item.filter_group === "location_region")
+            .map((item) => item.value);
+
+          setCategories(categoriesArr);
+          setStatuses(statusesArr);
+          setRegions(regionsArr);
+        }
+      } catch (error) {
+        console.error("Error fetching filter options:", error);
+      }
+    }
+
+    fetchFilterOptions();
+  }, []);
 
   // Fetch projects from Supabase
   useEffect(() => {
@@ -72,14 +118,6 @@ export default function ProjectsPage() {
             orderColumn = "progress";
             ascending = true;
             break;
-          case "startDate-desc":
-            orderColumn = "startDate";
-            ascending = false;
-            break;
-          case "startDate-asc":
-            orderColumn = "startDate";
-            ascending = true;
-            break;
         }
 
         // Build query
@@ -93,6 +131,21 @@ export default function ProjectsPage() {
           query = query.or(
             `contractor.ilike.%${searchQuery}%,description.ilike.%${searchQuery}%`
           );
+        }
+
+        // Apply category filter
+        if (categoryFilter) {
+          query = query.eq("category", categoryFilter);
+        }
+
+        // Apply status filter
+        if (statusFilter) {
+          query = query.eq("status", statusFilter);
+        }
+
+        // Apply region filter
+        if (regionFilter) {
+          query = query.eq("location_region", regionFilter);
         }
 
         // Apply pagination
@@ -112,7 +165,7 @@ export default function ProjectsPage() {
     }
 
     fetchProjects();
-  }, [searchQuery, sortBy, currentPage]);
+  }, [searchQuery, sortBy, currentPage, categoryFilter, statusFilter, regionFilter]);
 
   const totalPages = Math.ceil(totalCount / itemsPerPage);
 
@@ -148,10 +201,9 @@ export default function ProjectsPage() {
           </p>
         </div>
 
-        {/* Search and Filters */}
-        <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          {/* Search */}
-          <div className="relative flex-1 md:max-w-md">
+        {/* Search Bar */}
+        <div className="mb-4">
+          <div className="relative">
             <input
               type="text"
               placeholder="Search by contractor or description..."
@@ -176,9 +228,81 @@ export default function ProjectsPage() {
               />
             </svg>
           </div>
+        </div>
+
+        {/* Filters and Sort */}
+        <div className="mb-6 flex flex-wrap items-center gap-3">
+          {/* Category Filter */}
+          <div className="flex items-center gap-2">
+            <label htmlFor="category" className="text-sm font-medium text-gray-700">
+              Category:
+            </label>
+            <select
+              id="category"
+              value={categoryFilter}
+              onChange={(e) => {
+                setCategoryFilter(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+            >
+              <option value="">All Categories</option>
+              {categories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Status Filter */}
+          <div className="flex items-center gap-2">
+            <label htmlFor="status" className="text-sm font-medium text-gray-700">
+              Status:
+            </label>
+            <select
+              id="status"
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+            >
+              <option value="">All Statuses</option>
+              {statuses.map((status) => (
+                <option key={status} value={status}>
+                  {status}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Region Filter */}
+          <div className="flex items-center gap-2">
+            <label htmlFor="region" className="text-sm font-medium text-gray-700">
+              Region:
+            </label>
+            <select
+              id="region"
+              value={regionFilter}
+              onChange={(e) => {
+                setRegionFilter(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+            >
+              <option value="">All Regions</option>
+              {regions.map((region) => (
+                <option key={region} value={region}>
+                  {region}
+                </option>
+              ))}
+            </select>
+          </div>
 
           {/* Sort Dropdown */}
-          <div className="flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-2">
             <label htmlFor="sort" className="text-sm font-medium text-gray-700">
               Sort by:
             </label>
@@ -187,9 +311,9 @@ export default function ProjectsPage() {
               value={sortBy}
               onChange={(e) => {
                 setSortBy(e.target.value);
-                setCurrentPage(1); // Reset to first page on sort change
+                setCurrentPage(1);
               }}
-              className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
             >
               <option value="contractId-asc">Contract ID (A-Z)</option>
               <option value="contractId-desc">Contract ID (Z-A)</option>
@@ -197,8 +321,6 @@ export default function ProjectsPage() {
               <option value="budget-asc">Budget (Low to High)</option>
               <option value="progress-desc">Progress (High to Low)</option>
               <option value="progress-asc">Progress (Low to High)</option>
-              <option value="startDate-desc">Start Date (Newest)</option>
-              <option value="startDate-asc">Start Date (Oldest)</option>
             </select>
           </div>
         </div>
