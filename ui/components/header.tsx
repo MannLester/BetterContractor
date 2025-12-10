@@ -27,16 +27,10 @@ export default function Header() {
         {/* Navigation Section */}
         <nav className="flex items-center gap-8">
           <Link 
-            href="/recommendation" 
+            href="/" 
             className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
           >
-            AI Recommendation
-          </Link>
-          <Link 
-            href="/contractors" 
-            className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
-          >
-            Contractors
+            Rankings
           </Link>
           <Link 
             href="/projects" 
@@ -55,6 +49,12 @@ export default function Header() {
             className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
           >
             Metric
+          </Link>
+          <Link 
+            href="/about" 
+            className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
+          >
+            About
           </Link>
         </nav>
       </div>
