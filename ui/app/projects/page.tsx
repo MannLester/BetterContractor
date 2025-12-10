@@ -230,7 +230,7 @@ export default function ProjectsPage() {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1); // Reset to first page on search
               }}
-              className="w-full rounded-lg border border-gray-300 py-2 pl-10 pr-4 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-lg border border-gray-300 py-2 pl-10 pr-4 text-gray-900 placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
             />
             <svg
               className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
@@ -254,7 +254,7 @@ export default function ProjectsPage() {
           <div className="flex flex-wrap items-center gap-3">
             {/* Category Filter */}
             <div className="flex items-center gap-2">
-              <label htmlFor="category" className="text-sm font-medium text-gray-700">
+              <label htmlFor="category" className="text-sm font-medium text-gray-900">
                 Category:
               </label>
               <select
@@ -264,7 +264,7 @@ export default function ProjectsPage() {
                   setCategoryFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
               >
                 <option value="">All Categories</option>
                 {categories.map((category) => (
@@ -277,7 +277,7 @@ export default function ProjectsPage() {
 
             {/* Status Filter */}
             <div className="flex items-center gap-2">
-              <label htmlFor="status" className="text-sm font-medium text-gray-700">
+              <label htmlFor="status" className="text-sm font-medium text-gray-900">
                 Status:
               </label>
               <select
@@ -287,7 +287,7 @@ export default function ProjectsPage() {
                   setStatusFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
               >
                 <option value="">All Statuses</option>
                 {statuses.map((status) => (
@@ -300,7 +300,7 @@ export default function ProjectsPage() {
 
             {/* Region Filter */}
             <div className="flex items-center gap-2">
-              <label htmlFor="region" className="text-sm font-medium text-gray-700">
+              <label htmlFor="region" className="text-sm font-medium text-gray-900">
                 Region:
               </label>
               <select
@@ -310,7 +310,7 @@ export default function ProjectsPage() {
                   setRegionFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
               >
                 <option value="">All Regions</option>
                 {regions.map((region) => (
@@ -324,7 +324,7 @@ export default function ProjectsPage() {
 
           {/* Sort Row */}
           <div className="flex items-center gap-2">
-            <label htmlFor="sort" className="text-sm font-medium text-gray-700">
+            <label htmlFor="sort" className="text-sm font-medium text-gray-900">
               Sort by:
             </label>
             <select
@@ -334,7 +334,7 @@ export default function ProjectsPage() {
                 setSortBy(e.target.value);
                 setCurrentPage(1);
               }}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
             >
               <option value="contractId-asc">Contract ID (A-Z)</option>
               <option value="contractId-desc">Contract ID (Z-A)</option>
