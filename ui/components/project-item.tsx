@@ -95,10 +95,10 @@ export default function ProjectItem({
         </div>
 
         {/* Contractor & Category */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm">
           <div className="flex items-center gap-1.5">
             <svg
-              className="h-4 w-4 text-gray-400"
+              className="h-3.5 w-3.5 flex-shrink-0 text-gray-400 sm:h-4 sm:w-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

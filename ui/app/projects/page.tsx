@@ -254,7 +254,7 @@ export default function ProjectsPage() {
           <div className="flex flex-wrap items-center gap-3">
             {/* Category Filter */}
             <div className="flex items-center gap-2">
-              <label htmlFor="category" className="text-sm font-medium text-gray-900">
+              <label htmlFor="category" className="text-xs font-medium text-gray-900 sm:text-sm">
                 Category:
               </label>
               <select
@@ -264,7 +264,7 @@ export default function ProjectsPage() {
                   setCategoryFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                className="max-w-[110px] truncate rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:max-w-none sm:px-3 sm:text-sm"
               >
                 <option value="">All Categories</option>
                 {categories.map((category) => (
@@ -277,7 +277,7 @@ export default function ProjectsPage() {
 
             {/* Status Filter */}
             <div className="flex items-center gap-2">
-              <label htmlFor="status" className="text-sm font-medium text-gray-900">
+              <label htmlFor="status" className="text-xs font-medium text-gray-900 sm:text-sm">
                 Status:
               </label>
               <select
@@ -287,7 +287,7 @@ export default function ProjectsPage() {
                   setStatusFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                className="rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:px-3 sm:text-sm"
               >
                 <option value="">All Statuses</option>
                 {statuses.map((status) => (
@@ -300,7 +300,7 @@ export default function ProjectsPage() {
 
             {/* Region Filter */}
             <div className="flex items-center gap-2">
-              <label htmlFor="region" className="text-sm font-medium text-gray-900">
+              <label htmlFor="region" className="text-xs font-medium text-gray-900 sm:text-sm">
                 Region:
               </label>
               <select
@@ -310,7 +310,7 @@ export default function ProjectsPage() {
                   setRegionFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                className="rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:px-3 sm:text-sm"
               >
                 <option value="">All Regions</option>
                 {regions.map((region) => (
@@ -324,7 +324,7 @@ export default function ProjectsPage() {
 
           {/* Sort Row */}
           <div className="flex items-center gap-2">
-            <label htmlFor="sort" className="text-sm font-medium text-gray-900">
+            <label htmlFor="sort" className="text-xs font-medium text-gray-900 sm:text-sm">
               Sort by:
             </label>
             <select
@@ -334,7 +334,7 @@ export default function ProjectsPage() {
                 setSortBy(e.target.value);
                 setCurrentPage(1);
               }}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:px-3 sm:text-sm"
             >
               <option value="contractId-asc">Contract ID (A-Z)</option>
               <option value="contractId-desc">Contract ID (Z-A)</option>
