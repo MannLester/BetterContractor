@@ -42,20 +42,20 @@ export default function AboutPage() {
         >
           <p className="mb-4 leading-relaxed text-gray-700">
             Better Contractors is a data-driven initiative dedicated to
-            evaluating infrastructure performance in the Philippines. By
+            assessing infrastructure performance in the Philippines. By
             analyzing public project data (currently focused on DPWH), we
             calculate the <strong>Better Builder Score</strong>—an objective
-            metric that ranks contractors based on execution speed, budget
+            metric that assesses contractors based on execution speed, budget
             reliability, and transparency.
           </p>
           <p className="mb-4 leading-relaxed text-gray-700">
-            We believe that public infrastructure should be built on trust and
+            We believe that public infrastructure should be built on transparency and
             data, not just promises. Our platform bridges the gap between
-            complex government datasets and public understanding, ensuring that
-            every peso spent is accounted for.
+            complex government datasets and public understanding, providing informational
+            assessments based on publicly available data.
           </p>
           <p className="text-lg font-semibold text-gray-900">
-            We are building a culture of accountability, one metric at a time.
+            We provide data-driven assessments, not endorsements or recommendations.
           </p>
         </motion.section>
 
@@ -99,8 +99,8 @@ export default function AboutPage() {
                   </h4>
                   <p className="text-sm text-gray-700">
                     Transform raw government datasets into an easy-to-read
-                    ranking system that allows anyone to verify contractor
-                    performance.
+                    assessment system that allows anyone to review contractor
+                    performance based on publicly available data.
                   </p>
                 </div>
               </div>
@@ -129,9 +129,9 @@ export default function AboutPage() {
                     Boost Transparency
                   </h4>
                   <p className="text-sm text-gray-700">
-                    Provide a clear, real-time view of project statuses,
-                    identifying who is delivering on time and who is falling
-                    behind.
+                    Provide a clear, data-based view of project statuses,
+                    showing which contractors are on schedule and which are experiencing
+                    delays, based on publicly available information.
                   </p>
                 </div>
               </div>
@@ -195,12 +195,12 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h4 className="mb-1 font-semibold text-gray-900">
-                    Standardize Procurement
+                    Inform Procurement Decisions
                   </h4>
                   <p className="text-sm text-gray-700">
-                    Become a trusted reference tool for government agencies to
-                    identify high-performing contractors during the bidding
-                    process.
+                    Provide an informational assessment tool for government agencies to
+                    review contractor performance history during the bidding
+                    process. This is an assessment resource, not a recommendation service.
                   </p>
                 </div>
               </div>

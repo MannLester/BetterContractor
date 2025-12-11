@@ -107,11 +107,18 @@ export default function Home() {
         {/* Hero Section */}
         <div className="mb-8">
           <h1 className="mb-2 text-4xl font-bold text-gray-900">
-            Philippines&apos; Contractor Rankings
+            Philippines&apos; Contractor Performance Assessment
           </h1>
           <p className="text-lg text-gray-600">
-            Ranked by Better Builder Score (BBS) - measuring execution, reliability, and transparency
+            Assessed by Better Builder Score (BBS) - measuring execution, reliability, and transparency based on public data
           </p>
+          <div className="mt-4 rounded-lg bg-yellow-50 border border-yellow-200 p-4">
+            <p className="text-sm text-gray-700">
+              <strong>Disclaimer:</strong> This assessment is based solely on publicly available government data. 
+              It is provided for informational purposes only and does not constitute an endorsement, recommendation, 
+              or guarantee of any contractor&apos;s future performance. Users should conduct their own due diligence.
+            </p>
+          </div>
         </div>
 
         {/* Search and Filters */}

@@ -32,7 +32,7 @@ export default function MetricPage() {
             Understanding the Metrics
           </h1>
           <p className="text-lg text-gray-600">
-            How we evaluate and rank infrastructure contractors
+            How we assess infrastructure contractor performance
           </p>
         </div>
 
@@ -67,12 +67,11 @@ export default function MetricPage() {
           <div className="space-y-4">
             <p className="text-lg leading-relaxed text-gray-700">
               The Better Builder Score (BBS) is a composite index ranging from{" "}
-              <strong>0 to 100</strong> designed to quantify the overall
+              <strong>0 to 100</strong> designed to quantify and assess the overall
               performance of infrastructure contractors in the Philippines. It
               provides government agencies, stakeholders, and the public with a
-              data-driven tool to identify reliable contractors who consistently
-              deliver quality projects on time, within budget, and with full
-              transparency.
+              data-driven assessment tool based on publicly available project data.
+              This is an informational assessment, not an endorsement or recommendation.
             </p>
 
             <div className="rounded-lg bg-white p-4 sm:p-6">

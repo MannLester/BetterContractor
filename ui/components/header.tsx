@@ -21,10 +21,10 @@ export default function Header() {
           />
           <div className="flex flex-col">
             <h1 className="text-base font-bold text-gray-900 sm:text-lg">
-              Metric-Based Contractor Ranking System
+              Metric-Based Contractor Assessment System
             </h1>
             <p className="hidden text-sm text-gray-600 sm:block">
-              A website encouraging contractors to execute at their best
+              An independent data-driven assessment of contractor performance
             </p>
           </div>
         </div>
