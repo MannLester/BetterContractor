@@ -224,6 +224,7 @@ export default function Home() {
                       }}
                     >
                       <RankingItem
+                        id={contractor.id}
                         rank={contractor.ranking}
                         contractor={contractor.contractor}
                         bbs={contractor.bbs}
