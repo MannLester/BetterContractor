@@ -1,8 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 interface RankingItemProps {
+  id: number;
   rank: number;
   contractor: string;
   bbs: number;
@@ -16,6 +18,7 @@ interface RankingItemProps {
 }
 
 export default function RankingItem({
+  id,
   rank,
   contractor,
   bbs,
@@ -34,11 +37,12 @@ export default function RankingItem({
   };
 
   return (
-    <motion.div
-      className="group relative flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-all hover:shadow-md sm:flex-row sm:gap-4 sm:p-6"
-      whileHover={{ scale: 1.01, y: -2 }}
-      transition={{ duration: 0.2 }}
-    >
+    <Link href={`/contractor/${id}`}>
+      <motion.div
+        className="group relative flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-all hover:shadow-md hover:border-blue-300 cursor-pointer sm:flex-row sm:gap-4 sm:p-6"
+        whileHover={{ scale: 1.01, y: -2 }}
+        transition={{ duration: 0.2 }}
+      >
       {/* Rank Badge */}
       <div className="flex items-start gap-3 sm:flex-col sm:items-center">
         <motion.div
@@ -141,5 +145,6 @@ export default function RankingItem({
         </div>
       </div>
     </motion.div>
+    </Link>
   );
 }
